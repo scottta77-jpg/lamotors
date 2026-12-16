@@ -1,0 +1,13 @@
+{
+  "name": "la-motors",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "L A Motors Ltd — Barking Car Bodyshop, Accident Repairs & Classic Restoration",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node -e \"console.log('Static output ready in public/')\""
+  }
+}
+
