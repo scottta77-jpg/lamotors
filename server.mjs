@@ -144,6 +144,32 @@ const server = http.createServer((req, res) => {
     }
   }
 
+  if (ext === ".html") {
+    const proto = String(req.headers["x-forwarded-proto"] || "http")
+      .split(",")[0]
+      .trim();
+    const host = String(req.headers["x-forwarded-host"] || req.headers.host || `localhost:${PORT}`)
+      .split(",")[0]
+      .trim();
+    const origin = `${proto}://${host}`;
+    const html = fs
+      .readFileSync(filePath, "utf8")
+      .replaceAll('content="/assets/og-preview.png"', `content="${origin}/assets/og-preview.png"`)
+      .replace(
+        /<meta property="og:url" content="https:\/\/www\.la-motors\.co\.uk([^"]*)">/g,
+        `<meta property="og:url" content="${origin}$1">`
+      );
+    const buf = Buffer.from(html, "utf8");
+    headers["Content-Length"] = buf.length;
+    res.writeHead(status, headers);
+    if (method === "HEAD") {
+      res.end();
+    } else {
+      res.end(buf);
+    }
+    return;
+  }
+
   headers["Content-Length"] = stat.size;
   res.writeHead(status, headers);
   if (method === "HEAD") {
